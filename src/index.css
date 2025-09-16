@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Jarvis-style AI Interface Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Core Theme - Dark First */
+    --background: 220 15% 6%;
+    --foreground: 200 25% 85%;
+
+    /* Surface Colors */
+    --card: 220 15% 8%;
+    --card-foreground: 200 25% 85%;
+
+    --popover: 220 15% 10%;
+    --popover-foreground: 200 25% 85%;
+
+    /* Primary - Electric Blue */
+    --primary: 195 100% 50%;
+    --primary-foreground: 220 15% 6%;
+
+    /* Secondary - Darker Blue */
+    --secondary: 220 25% 15%;
+    --secondary-foreground: 200 25% 85%;
+
+    /* Muted - Subtle Grays */
+    --muted: 220 15% 12%;
+    --muted-foreground: 200 10% 65%;
+
+    /* Accent - Cyan */
+    --accent: 180 100% 50%;
+    --accent-foreground: 220 15% 6%;
+
+    /* Destructive - Electric Red */
+    --destructive: 0 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Input */
+    --border: 220 25% 20%;
+    --input: 220 25% 15%;
+    --ring: 195 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Jarvis Specific Colors */
+    --electric-blue: 195 100% 50%;
+    --cyber-cyan: 180 100% 50%;
+    --neon-purple: 270 100% 70%;
+    --deep-void: 220 25% 3%;
+    --glass-panel: 220 15% 8%;
+    --hud-green: 120 100% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--electric-blue)), hsl(var(--cyber-cyan)));
+    --gradient-hero: linear-gradient(180deg, hsl(var(--deep-void)), hsl(var(--background)));
+    --gradient-glass: linear-gradient(135deg, hsla(var(--glass-panel), 0.3), hsla(var(--glass-panel), 0.1));
+
+    /* Glows & Effects */
+    --glow-primary: 0 0 20px hsl(var(--electric-blue));
+    --glow-accent: 0 0 20px hsl(var(--cyber-cyan));
+    --glow-neon: 0 0 30px hsl(var(--neon-purple));
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Sidebar - Command Panel */
+    --sidebar-background: hsl(var(--deep-void));
+    --sidebar-foreground: hsl(var(--foreground));
+    --sidebar-primary: hsl(var(--electric-blue));
+    --sidebar-primary-foreground: hsl(var(--background));
+    --sidebar-accent: hsl(var(--glass-panel));
+    --sidebar-accent-foreground: hsl(var(--foreground));
+    --sidebar-border: hsl(var(--border));
+    --sidebar-ring: hsl(var(--electric-blue));
+  }
+
+  /* Light Mode Fallback */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 220 15% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 15% 95%;
+    --secondary-foreground: 220 15% 15%;
+    --muted: 220 15% 96%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 180 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 85%;
+    --input: 220 15% 90%;
+    --ring: 195 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans overflow-x-hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glass Morphism Effect */
+  .glass-panel {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsla(var(--border), 0.3);
+  }
+
+  /* Neon Glow Effects */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  .glow-neon {
+    box-shadow: var(--glow-neon);
+  }
+
+  /* HUD Interface Elements */
+  .hud-panel {
+    @apply glass-panel rounded-lg p-4;
+    border: 1px solid hsl(var(--electric-blue) / 0.3);
+  }
+
+  .command-button {
+    @apply glass-panel rounded-md px-3 py-2 text-sm font-medium transition-all duration-300;
+    border: 1px solid hsl(var(--electric-blue) / 0.2);
+  }
+
+  .command-button:hover {
+    @apply glow-primary;
+    border-color: hsl(var(--electric-blue) / 0.6);
+    transform: translateY(-1px);
+  }
+
+  /* Cyber Grid Pattern */
+  .cyber-grid {
+    background-image: 
+      linear-gradient(hsla(var(--electric-blue), 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(var(--electric-blue), 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Animated Elements */
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseGlow {
+    from {
+      box-shadow: 0 0 5px hsl(var(--electric-blue)), 0 0 10px hsl(var(--electric-blue));
+    }
+    to {
+      box-shadow: 0 0 10px hsl(var(--electric-blue)), 0 0 20px hsl(var(--electric-blue)), 0 0 30px hsl(var(--electric-blue));
+    }
+  }
+
+  /* Scroll Indicators */
+  .scroll-indicator {
+    position: relative;
+  }
+
+  .scroll-indicator::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to bottom, hsl(var(--electric-blue)), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(5px); }
+  }
+}
